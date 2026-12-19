@@ -1,0 +1,1390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>First Option Realty, Engineering, &amp; Construction LLC | South Florida</title>
+  <meta name="description" content="Premier single-source Real Estate, Engineering, and Construction firm in South Florida. Licensed across 7 Florida disciplines. Se Habla Español." />
+
+  <!-- Google Fonts: Montserrat (Architectural Headings) & Inter (Clean Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Montserrat:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    /* Brand Design Tokens */
+    :root {
+      --bg-dark: #111111;
+      --bg-charcoal: #1A1A1A;
+      --bg-charcoal-elevated: #222222;
+      --brand-red: #E32B2B;
+      --brand-red-hover: #C81E1E;
+      --white: #FFFFFF;
+      --off-white: #F6F7F9;
+      --border-light: #E4E7EC;
+      --border-dark: rgba(255, 255, 255, 0.12);
+      --text-dark: #141414;
+      --text-muted: #5A606A;
+      --text-light-muted: #B0B5BC;
+      --radius-sm: 6px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --transition: 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Reset & Base Styles */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text-dark);
+      background-color: var(--white);
+      line-height: 1.65;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, .font-heading {
+      font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.15;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Scroll Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .delay-1 { transition-delay: 0.1s; }
+    .delay-2 { transition-delay: 0.2s; }
+    .delay-3 { transition-delay: 0.3s; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 15px 28px;
+      border-radius: var(--radius-sm);
+      transition: all var(--transition);
+      cursor: pointer;
+      border: 2px solid transparent;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background-color: var(--brand-red);
+      color: var(--white);
+      box-shadow: 0 6px 20px rgba(227, 43, 43, 0.32);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--brand-red-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 26px rgba(227, 43, 43, 0.42);
+    }
+
+    .btn-outline-light {
+      background-color: rgba(255, 255, 255, 0.06);
+      color: var(--white);
+      border-color: rgba(255, 255, 255, 0.45);
+      backdrop-filter: blur(6px);
+    }
+
+    .btn-outline-light:hover {
+      background-color: var(--white);
+      color: var(--bg-dark);
+      border-color: var(--white);
+      transform: translateY(-2px);
+    }
+
+    /* Section Header Utility */
+    .section-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--brand-red);
+      margin-bottom: 14px;
+    }
+
+    .section-eyebrow::before {
+      content: "";
+      display: inline-block;
+      width: 28px;
+      height: 2px;
+      background-color: var(--brand-red);
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 3.6vw, 2.8rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+    }
+
+    .section-subtitle {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      max-width: 640px;
+    }
+
+    /* Header & Sticky Navbar */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background-color: rgba(17, 17, 17, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      transition: background-color var(--transition), padding var(--transition);
+    }
+
+    .nav-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 82px;
+      gap: 20px;
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-logo svg {
+      height: 54px;
+      width: auto;
+      display: block;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-links a {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: rgba(255, 255, 255, 0.85);
+      transition: color 0.2s ease;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -6px;
+      width: 0;
+      height: 2px;
+      background-color: var(--brand-red);
+      transition: width 0.25s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--white);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .spanish-pill {
+      display: inline-flex;
+      align-items: center;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--white);
+      background-color: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 6px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .nav-cta {
+      padding: 10px 18px;
+      font-size: 0.75rem;
+    }
+
+    .mobile-toggle {
+      display: none;
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: var(--white);
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius-sm);
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    /* Full-Screen Hero Section */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 130px 0 0;
+      background-color: var(--bg-dark);
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(105deg, rgba(17, 17, 17, 0.94) 0%, rgba(17, 17, 17, 0.78) 52%, rgba(17, 17, 17, 0.45) 100%),
+        url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2000&q=85');
+      background-size: cover;
+      background-position: center;
+      z-index: 0;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 780px;
+      padding-bottom: 84px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--white);
+      background-color: rgba(227, 43, 43, 0.18);
+      border: 1px solid rgba(227, 43, 43, 0.6);
+      padding: 8px 16px;
+      border-radius: 999px;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.6rem, 6vw, 4.4rem);
+      font-weight: 900;
+      color: var(--white);
+      letter-spacing: -0.025em;
+      margin-bottom: 22px;
+      line-height: 1.06;
+    }
+
+    .hero h1 span {
+      color: var(--brand-red);
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1.05rem, 1.8vw, 1.25rem);
+      font-weight: 300;
+      color: rgba(255, 255, 255, 0.86);
+      max-width: 630px;
+      margin-bottom: 36px;
+      line-height: 1.7;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    /* Hero Bottom Trust Bar */
+    .hero-trust-bar {
+      position: relative;
+      z-index: 1;
+      margin-top: auto;
+      background-color: rgba(17, 17, 17, 0.78);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .trust-bar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding: 20px 0;
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .trust-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--brand-red);
+    }
+
+    /* Core Pillars (3-Column Photo Cards) */
+    .pillars-section {
+      padding: 104px 0;
+      background-color: var(--white);
+    }
+
+    .section-header-split {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 52px;
+      flex-wrap: wrap;
+    }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .pillar-card {
+      position: relative;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background-color: var(--bg-dark);
+      min-height: 420px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.08);
+      group: true;
+    }
+
+    .pillar-card img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .pillar-card:hover img {
+      transform: scale(1.06);
+    }
+
+    .pillar-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(17, 17, 17, 0.1) 0%, rgba(17, 17, 17, 0.6) 55%, rgba(17, 17, 17, 0.94) 100%);
+    }
+
+    .pillar-content {
+      position: relative;
+      z-index: 1;
+      padding: 32px 28px;
+    }
+
+    .pillar-num {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.15em;
+      color: var(--brand-red);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .pillar-card h3 {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--white);
+      margin-bottom: 10px;
+    }
+
+    .pillar-card p {
+      font-size: 0.94rem;
+      color: rgba(255, 255, 255, 0.82);
+      line-height: 1.6;
+    }
+
+    /* Full Services Directory */
+    .services-section {
+      padding: 104px 0;
+      background-color: var(--off-white);
+      border-top: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin-top: 48px;
+    }
+
+    .service-item {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      background-color: var(--white);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 22px 24px;
+      transition: all var(--transition);
+    }
+
+    .service-item:hover {
+      border-color: var(--brand-red);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.06);
+    }
+
+    .service-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
+      background-color: rgba(227, 43, 43, 0.08);
+      color: var(--brand-red);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background-color var(--transition), color var(--transition);
+    }
+
+    .service-item:hover .service-icon {
+      background-color: var(--brand-red);
+      color: var(--white);
+    }
+
+    .service-item h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 3px;
+    }
+
+    .service-item p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* Why First Option / Split Showcase */
+    .split-section {
+      padding: 104px 0;
+      background-color: var(--white);
+    }
+
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 64px;
+      align-items: center;
+    }
+
+    .split-image-wrap {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.12);
+    }
+
+    .split-image-wrap img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+
+    .split-accent-card {
+      position: absolute;
+      bottom: 24px;
+      left: 24px;
+      background-color: var(--bg-dark);
+      color: var(--white);
+      padding: 18px 22px;
+      border-radius: var(--radius-md);
+      border-left: 4px solid var(--brand-red);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    .split-accent-card strong {
+      display: block;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 900;
+      line-height: 1.1;
+    }
+
+    .split-accent-card span {
+      font-size: 0.78rem;
+      color: var(--text-light-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .feature-list {
+      list-style: none;
+      margin-top: 28px;
+      display: grid;
+      gap: 16px;
+    }
+
+    .feature-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .check-circle {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background-color: var(--brand-red);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .feature-list strong {
+      display: block;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+
+    .feature-list span {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    /* Florida State Licenses Band */
+    .licenses-section {
+      padding: 96px 0;
+      background-color: var(--bg-charcoal);
+      color: var(--white);
+      position: relative;
+    }
+
+    .licenses-section .section-subtitle {
+      color: var(--text-light-muted);
+    }
+
+    .licenses-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+      margin-top: 48px;
+    }
+
+    .license-card {
+      background-color: var(--bg-charcoal-elevated);
+      border: 1px solid var(--border-dark);
+      border-top: 3px solid var(--brand-red);
+      border-radius: var(--radius-md);
+      padding: 24px 22px;
+      transition: transform var(--transition), border-color var(--transition);
+    }
+
+    .license-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--brand-red);
+    }
+
+    .license-tag {
+      display: inline-block;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-light-muted);
+      margin-bottom: 8px;
+    }
+
+    .license-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 6px;
+    }
+
+    .license-number {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--brand-red);
+      letter-spacing: 0.04em;
+    }
+
+    /* Contact Section */
+    .contact-section {
+      padding: 104px 0;
+      background-color: var(--bg-dark);
+      color: var(--white);
+      border-top: 1px solid var(--border-dark);
+    }
+
+    .contact-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 52px;
+    }
+
+    .contact-header .section-eyebrow {
+      justify-content: center;
+    }
+
+    .contact-header .section-eyebrow::after {
+      content: "";
+      display: inline-block;
+      width: 28px;
+      height: 2px;
+      background-color: var(--brand-red);
+    }
+
+    .contact-header .section-subtitle {
+      color: var(--text-light-muted);
+      margin: 0 auto;
+    }
+
+    .spanish-callout {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 18px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--white);
+      background-color: var(--brand-red);
+      padding: 8px 18px;
+      border-radius: 999px;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .contact-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      background-color: var(--bg-charcoal);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius-md);
+      padding: 32px 20px;
+      transition: all var(--transition);
+    }
+
+    .contact-card:hover {
+      border-color: var(--brand-red);
+      transform: translateY(-4px);
+      background-color: var(--bg-charcoal-elevated);
+    }
+
+    .contact-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background-color: rgba(227, 43, 43, 0.14);
+      color: var(--brand-red);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+
+    .contact-label {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-light-muted);
+      margin-bottom: 6px;
+    }
+
+    .contact-value {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--white);
+      word-break: break-word;
+    }
+
+    /* Footer */
+    .site-footer {
+      background-color: #0A0A0A;
+      color: var(--text-light-muted);
+      padding: 56px 0 36px;
+      border-top: 3px solid var(--brand-red);
+    }
+
+    .footer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 28px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+
+    .footer-links a {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-light-muted);
+      transition: color 0.2s ease;
+    }
+
+    .footer-links a:hover {
+      color: var(--white);
+    }
+
+    .footer-bottom {
+      padding-top: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.85rem;
+    }
+
+    /* Mobile Responsive Breakpoints */
+    @media (max-width: 1024px) {
+      .pillars-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .contact-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .split-grid {
+        grid-template-columns: 1fr;
+        gap: 44px;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .nav-links, .nav-actions .spanish-pill, .nav-actions .nav-cta {
+        display: none;
+      }
+
+      .mobile-toggle {
+        display: inline-flex;
+      }
+
+      .nav-links.open {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 82px;
+        left: 0;
+        width: 100%;
+        background-color: var(--bg-dark);
+        border-bottom: 1px solid var(--border-dark);
+        padding: 24px;
+        gap: 20px;
+        align-items: flex-start;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .pillars-grid,
+      .services-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .brand-logo svg {
+        height: 44px;
+      }
+
+      .hero {
+        padding-top: 112px;
+      }
+
+      .hero-buttons .btn {
+        width: 100%;
+      }
+
+      .pillars-section,
+      .services-section,
+      .split-section,
+      .licenses-section,
+      .contact-section {
+        padding: 72px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Navigation Bar -->
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="#top" class="brand-logo" aria-label="First Option Realty, Engineering, &amp; Construction LLC">
+        <!--
+          To use your raw image file instead of the inline SVG below, upload LOGO.jpg
+          alongside index.html and replace the <svg> block with:
+          <img src="LOGO.jpg" alt="First Option Realty, Engineering, &amp; Construction LLC" style="height: 54px; width: auto;" />
+        -->
+        <svg viewBox="0 0 430 116" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="First Option Realty, Engineering, &amp; Construction LLC Logo">
+          <!-- Thick Red Magnifying Glass Handle angled 45deg up-right with pointed tip -->
+          <polygon points="103,41 124,20 131,27 110,48" fill="#E32B2B" />
+          <path d="M119,25 L139,6 L154,6 L154,21 L135,40 Z" fill="#E32B2B" />
+          <!-- Thick Red Magnifying Glass Ring -->
+          <circle cx="64" cy="56" r="42" fill="none" stroke="#E32B2B" stroke-width="11" />
+          <!-- House Silhouette & Curving Pathway inside Lens -->
+          <g fill="#FFFFFF" fill-opacity="0.9">
+            <!-- Chimney -->
+            <rect x="75" y="34" width="6" height="11" />
+            <!-- Roof -->
+            <polygon points="64,30 43,49 85,49" />
+            <!-- House Body -->
+            <rect x="49" y="49" width="30" height="20" />
+            <!-- Door & Window Cutouts -->
+            <rect x="60" y="57" width="8" height="12" fill="#111111" />
+            <rect x="70" y="54" width="6" height="6" fill="#111111" />
+            <!-- Curving Pathway leading toward bottom-left -->
+            <path d="M62,69 C58,76 47,80 41,89 L59,92 C63,83 71,78 72,69 Z" />
+          </g>
+          <!-- Top Row Wordmark: FIRST (aligned above PTION) -->
+          <text x="166" y="47" font-family="'Montserrat', sans-serif" font-size="44" font-weight="800" fill="#FFFFFF" letter-spacing="2">FIRST</text>
+          <!-- Bottom Row Wordmark: PTI[Red O]N -->
+          <text x="118" y="88" font-family="'Montserrat', sans-serif" font-size="48" font-weight="800" fill="#FFFFFF" letter-spacing="2">PTI<tspan fill="#E32B2B">O</tspan>N</text>
+          <!-- Sub-brand Tracked Uppercase Text -->
+          <text x="20" y="110" font-family="'Montserrat', sans-serif" font-size="11.5" font-weight="600" fill="rgba(255,255,255,0.78)" letter-spacing="1.65">REALTY, ENGINEERING, &amp; CONSTRUCTION LLC.</text>
+        </svg>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+        <a href="#services">Services</a>
+        <a href="#expertise">Expertise</a>
+        <a href="#licenses">Licenses</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <span class="spanish-pill">Se Habla Español</span>
+        <a href="tel:+13058790541" class="btn btn-primary nav-cta">Call (305) 879-0541</a>
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle Menu" aria-expanded="false">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Full-Screen Hero Section -->
+    <section class="hero">
+      <div class="hero-bg" role="img" aria-label="Modern luxury South Florida home exterior at dusk"></div>
+      <div class="container hero-content">
+        <div class="hero-badge reveal">South Florida's Integrated Building Partner</div>
+        <h1 class="reveal delay-1">Quality, Expertise &amp; <span>Professionalism</span></h1>
+        <p class="hero-subtitle reveal delay-2">
+          Single-source New Construction, Licensed Engineering, and Expert Real Estate Services across South Florida—delivered with architectural precision.
+        </p>
+        <div class="hero-buttons reveal delay-3">
+          <a href="#services" class="btn btn-primary">Explore Services</a>
+          <a href="#contact" class="btn btn-outline-light">Request a Consultation</a>
+        </div>
+      </div>
+
+      <!-- Trust Bar at bottom of Hero -->
+      <div class="hero-trust-bar">
+        <div class="container trust-bar-inner">
+          <div class="trust-item"><span class="trust-dot"></span>Licensed in 7 Disciplines</div>
+          <div class="trust-item"><span class="trust-dot"></span>Realty &bull; Engineering &bull; Construction</div>
+          <div class="trust-item"><span class="trust-dot"></span>Se Habla Español</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Pillars (3-Column Photo Cards) -->
+    <section class="pillars-section" id="expertise">
+      <div class="container">
+        <div class="section-header-split reveal">
+          <div>
+            <div class="section-eyebrow">Core Capabilities</div>
+            <h2 class="section-title">Built on Three Pillars</h2>
+          </div>
+          <p class="section-subtitle">
+            Combining structural engineering, licensed contracting, and real estate brokerage to streamline every phase of property ownership and development.
+          </p>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="pillar-card reveal delay-1">
+            <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=900&q=80" alt="New Construction modern building architecture" />
+            <div class="pillar-overlay"></div>
+            <div class="pillar-content">
+              <span class="pillar-num">01 / BUILD</span>
+              <h3>New Construction</h3>
+              <p>Ground-up residential and commercial construction executed with full general, mechanical, electrical, plumbing, and roofing oversight.</p>
+            </div>
+          </article>
+
+          <article class="pillar-card reveal delay-2">
+            <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=900&q=80" alt="Luxury residential exterior in South Florida" />
+            <div class="pillar-overlay"></div>
+            <div class="pillar-content">
+              <span class="pillar-num">02 / REALTY</span>
+              <h3>Expert Real Estate Services</h3>
+              <p>Strategic Florida real estate representation backed by deep structural, code-compliance, and property valuation expertise.</p>
+            </div>
+          </article>
+
+          <article class="pillar-card reveal delay-3">
+            <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=900&q=80" alt="Engineering blueprints and structural inspections" />
+            <div class="pillar-overlay"></div>
+            <div class="pillar-content">
+              <span class="pillar-num">03 / ENGINEER</span>
+              <h3>Engineering &amp; Forensics</h3>
+              <p>40-year re-certifications, structural plans and calculations, forensic assessments, and comprehensive pre-purchase inspections.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full Services Directory -->
+    <section class="services-section" id="services">
+      <div class="container">
+        <div class="reveal">
+          <div class="section-eyebrow">Full Directory</div>
+          <h2 class="section-title">Comprehensive Services</h2>
+          <p class="section-subtitle">
+            From certified structural inspections to full-scale remodels and critical system replacements, every project is managed in-house.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <div class="service-item reveal">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            </div>
+            <div>
+              <h3>40-Year Re-certification</h3>
+              <p>Complete structural and electrical safety inspections and reporting.</p>
+            </div>
+          </div>
+
+          <div class="service-item reveal delay-1">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            </div>
+            <div>
+              <h3>Construction Plans &amp; Calculations</h3>
+              <p>Permit-ready architectural blueprints and structural engineering calculations.</p>
+            </div>
+          </div>
+
+          <div class="service-item reveal">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+            </div>
+            <div>
+              <h3>Engineering / Forensic Assessments</h3>
+              <p>Detailed diagnostic evaluations for structural integrity and damage.</p>
+            </div>
+          </div>
+
+          <div class="service-item reveal delay-1">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            </div>
+            <div>
+              <h3>Pre-purchase Property Inspections</h3>
+              <p>Thorough buyer inspections backed by multi-trade engineering insight.</p>
+            </div>
+          </div>
+
+          <div class="service-item reveal">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"/></svg>
+            </div>
+            <div>
+              <h3>Wind Mitigation &amp; 4-Point</h3>
+              <p>Certified insurance inspection reports for Florida homeowners.</p>
+            </div>
+          </div>
+
+          <div class="service-item reveal delay-1">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+            </div>
+            <div>
+              <h3>Home Additions &amp; Alterations</h3>
+              <p>Seamless structural expansions tailored to your existing property.</p>
+            </div>
+          </div>
+
+          <div class="service-item reveal">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 10 22 10 12 2"/><path d="M4 10v10h16V10"/></svg>
+            </div>
+            <div>
+              <h3>Roof Installation</h3>
+              <p>Code-compliant roofing replacements and new roof systems.</p>
+            </div>
+          </div>
+
+          <div class="service-item reveal delay-1">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h20"/><path d="M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8"/><path d="M6 12V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v6"/></svg>
+            </div>
+            <div>
+              <h3>Kitchen / Bathroom Remodel</h3>
+              <p>Modern luxury interior renovations with licensed trade execution.</p>
+            </div>
+          </div>
+
+          <div class="service-item reveal">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48 2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48 2.83-2.83"/></svg>
+            </div>
+            <div>
+              <h3>HVAC Replacement</h3>
+              <p>High-efficiency mechanical cooling systems sized for Florida climates.</p>
+            </div>
+          </div>
+
+          <div class="service-item reveal delay-1">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            </div>
+            <div>
+              <h3>Electric Panel Replacement</h3>
+              <p>Safe, permitted electrical service upgrades and panel replacements.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why First Option / Split Photo Showcase -->
+    <section class="split-section">
+      <div class="container split-grid">
+        <div class="split-image-wrap reveal">
+          <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1000&q=80" alt="Engineers reviewing construction blueprints on site" />
+          <div class="split-accent-card">
+            <strong>7 Licenses</strong>
+            <span>One Accountable Firm</span>
+          </div>
+        </div>
+
+        <div class="reveal delay-1">
+          <div class="section-eyebrow">Why First Option</div>
+          <h2 class="section-title">One Team. Zero Gaps Between Design &amp; Execution.</h2>
+          <p class="section-subtitle">
+            Most projects stall when real estate, engineering, and specialty contractors work in silos. First Option unites all seven Florida state licenses under a single standard of quality.
+          </p>
+
+          <ul class="feature-list">
+            <li>
+              <span class="check-circle" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+              <div>
+                <strong>Streamlined Permitting &amp; Compliance</strong>
+                <span>Engineering plans, calculations, and trade permits handled seamlessly in-house.</span>
+              </div>
+            </li>
+            <li>
+              <span class="check-circle" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+              <div>
+                <strong>Full Major Trades Coverage</strong>
+                <span>General, Mechanical, Electrical, Plumbing, and Roofing licensing under one roof.</span>
+              </div>
+            </li>
+            <li>
+              <span class="check-circle" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+              <div>
+                <strong>Bilingual Service (Se Habla Español)</strong>
+                <span>Clear, transparent communication throughout every phase of your project.</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Florida State Licenses Band -->
+    <section class="licenses-section" id="licenses">
+      <div class="container">
+        <div class="reveal">
+          <div class="section-eyebrow">Verified Credentials</div>
+          <h2 class="section-title">Florida State Licenses</h2>
+          <p class="section-subtitle">
+            Licensed and qualified across seven distinct engineering, real estate, and construction disciplines.
+          </p>
+        </div>
+
+        <div class="licenses-grid">
+          <div class="license-card reveal">
+            <span class="license-tag">State of Florida</span>
+            <div class="license-title">Professional Engineer</div>
+            <div class="license-number">73071</div>
+          </div>
+          <div class="license-card reveal delay-1">
+            <span class="license-tag">State of Florida</span>
+            <div class="license-title">Real Estate Broker</div>
+            <div class="license-number">BK3337202</div>
+          </div>
+          <div class="license-card reveal delay-2">
+            <span class="license-tag">State of Florida</span>
+            <div class="license-title">General Contractor</div>
+            <div class="license-number">CGC1526078</div>
+          </div>
+          <div class="license-card reveal">
+            <span class="license-tag">State of Florida</span>
+            <div class="license-title">Mechanical Contractor</div>
+            <div class="license-number">CMC1250694</div>
+          </div>
+          <div class="license-card reveal delay-1">
+            <span class="license-tag">State of Florida</span>
+            <div class="license-title">Electrical Contractor</div>
+            <div class="license-number">EC13007960</div>
+          </div>
+          <div class="license-card reveal delay-2">
+            <span class="license-tag">State of Florida</span>
+            <div class="license-title">Plumbing Contractor</div>
+            <div class="license-number">CFC1431035</div>
+          </div>
+          <div class="license-card reveal">
+            <span class="license-tag">State of Florida</span>
+            <div class="license-title">Roofing Contractor</div>
+            <div class="license-number">CCC1331264</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact & Call-to-Action Section -->
+    <section class="contact-section" id="contact">
+      <div class="container">
+        <div class="contact-header reveal">
+          <div class="section-eyebrow">Get In Touch</div>
+          <h2 class="section-title">Start Your Next Project</h2>
+          <p class="section-subtitle">
+            Connect directly with our office for consultations, engineering assessments, inspections, or construction estimates.
+          </p>
+          <div class="spanish-callout">Se Habla Español</div>
+        </div>
+
+        <div class="contact-grid">
+          <a href="tel:+15613310677" class="contact-card reveal">
+            <div class="contact-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </div>
+            <span class="contact-label">Office</span>
+            <span class="contact-value">(561) 331-0677</span>
+          </a>
+
+          <a href="tel:+13058790541" class="contact-card reveal delay-1">
+            <div class="contact-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+            </div>
+            <span class="contact-label">Cell</span>
+            <span class="contact-value">(305) 879-0541</span>
+          </a>
+
+          <a href="mailto:FirstOptionFL@gmail.com" class="contact-card reveal delay-2">
+            <div class="contact-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+            <span class="contact-label">Email</span>
+            <span class="contact-value">FirstOptionFL@gmail.com</span>
+          </a>
+
+          <a href="https://www.FirstOptionFL.com" class="contact-card reveal delay-3">
+            <div class="contact-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            </div>
+            <span class="contact-label">Website</span>
+            <span class="contact-value">www.FirstOptionFL.com</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Polished Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <a href="#top" class="brand-logo" aria-label="First Option Home">
+          <!-- Inline SVG Logo (White & Red) -->
+          <svg viewBox="0 0 430 116" xmlns="http://www.w3.org/2000/svg" style="height: 46px; width: auto;" role="img" aria-label="First Option Logo">
+            <polygon points="103,41 124,20 131,27 110,48" fill="#E32B2B" />
+            <path d="M119,25 L139,6 L154,6 L154,21 L135,40 Z" fill="#E32B2B" />
+            <circle cx="64" cy="56" r="42" fill="none" stroke="#E32B2B" stroke-width="11" />
+            <g fill="#FFFFFF" fill-opacity="0.9">
+              <rect x="75" y="34" width="6" height="11" />
+              <polygon points="64,30 43,49 85,49" />
+              <rect x="49" y="49" width="30" height="20" />
+              <rect x="60" y="57" width="8" height="12" fill="#0A0A0A" />
+              <rect x="70" y="54" width="6" height="6" fill="#0A0A0A" />
+              <path d="M62,69 C58,76 47,80 41,89 L59,92 C63,83 71,78 72,69 Z" />
+            </g>
+            <text x="166" y="47" font-family="'Montserrat', sans-serif" font-size="44" font-weight="800" fill="#FFFFFF" letter-spacing="2">FIRST</text>
+            <text x="118" y="88" font-family="'Montserrat', sans-serif" font-size="48" font-weight="800" fill="#FFFFFF" letter-spacing="2">PTI<tspan fill="#E32B2B">O</tspan>N</text>
+            <text x="20" y="110" font-family="'Montserrat', sans-serif" font-size="11.5" font-weight="600" fill="rgba(255,255,255,0.68)" letter-spacing="1.65">REALTY, ENGINEERING, &amp; CONSTRUCTION LLC.</text>
+          </svg>
+        </a>
+
+        <div class="footer-links">
+          <a href="#services">Services</a>
+          <a href="#expertise">Expertise</a>
+          <a href="#licenses">Licenses</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 First Option Realty, Engineering, &amp; Construction LLC. All rights reserved.</span>
+        <span>South Florida &bull; Se Habla Español</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Minimal JavaScript: Mobile Menu Toggle & Scroll Fade-In Observer -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Mobile Navigation Toggle
+      const toggleBtn = document.getElementById('mobileToggle');
+      const navLinks = document.getElementById('navLinks');
+
+      if (toggleBtn && navLinks) {
+        toggleBtn.addEventListener('click', () => {
+          const isOpen = navLinks.classList.toggle('open');
+          toggleBtn.setAttribute('aria-expanded', isOpen);
+        });
+
+        navLinks.querySelectorAll('a').forEach(link => {
+          link.addEventListener('click', () => {
+            navLinks.classList.remove('open');
+            toggleBtn.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      // Scroll-Triggered Fade-In Animation Observer
+      const revealElements = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries, obs) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+
+        revealElements.forEach(el => observer.observe(el));
+      } else {
+        revealElements.forEach(el => el.classList.add('visible'));
+      }
+    });
+  </script>
+</body>
+</html>
